@@ -1,0 +1,2480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkinBloom - Skincare Education for Young Women</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-purple: #8B5CF6;
+            --sage-green: #9CAF88;
+            --cream: #FEF7E8;
+            --white: #FFFFFF;
+            --text-dark: #2C2C2C;
+            --text-light: #666666;
+            --border-radius: 16px;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.12);
+            --text-size: 1rem;
+        }
+
+        html {
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body.high-contrast {
+            background-color: #000000;
+            color: #FFFF00;
+        }
+
+        body.reduced-motion * {
+            animation: none !important;
+            transition: none !important;
+        }
+
+        /* ===== LOGO & HEADER ===== */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary-purple);
+            font-family: 'Montserrat', sans-serif;
+            text-decoration: none;
+        }
+
+        .flower-logo {
+            width: 40px;
+            height: 40px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .petal {
+            position: absolute;
+            width: 12px;
+            height: 18px;
+            border-radius: 50% 50% 50% 0;
+            top: 50%;
+            left: 50%;
+            transform-origin: -6px -2px;
+        }
+
+        .petal:nth-child(1) { background: #C084FC; transform: translate(-50%, -50%) rotate(0deg) translateY(-12px); }
+        .petal:nth-child(2) { background: #9CAF88; transform: translate(-50%, -50%) rotate(72deg) translateY(-12px); }
+        .petal:nth-child(3) { background: #A8D5FF; transform: translate(-50%, -50%) rotate(144deg) translateY(-12px); }
+        .petal:nth-child(4) { background: #FFB8A3; transform: translate(-50%, -50%) rotate(216deg) translateY(-12px); }
+        .petal:nth-child(5) { background: #FEF7E8; transform: translate(-50%, -50%) rotate(288deg) translateY(-12px); border: 1px solid #D4C4B0; }
+
+        .flower-center {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #D4AF37;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(254, 247, 232, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            position: relative;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-purple);
+        }
+
+        .nav-links a.active {
+            background: linear-gradient(90deg, var(--primary-purple), var(--sage-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-purple), var(--sage-green));
+            border-radius: 2px;
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .settings-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-dark);
+            transition: transform 0.3s ease;
+        }
+
+        .settings-btn:hover {
+            transform: rotate(20deg);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--text-dark);
+            transition: 0.3s ease;
+            border-radius: 2px;
+        }
+
+        /* ===== PAGE CONTAINER ===== */
+        .pages-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* ===== LANDING PAGE ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-purple), var(--sage-green));
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow);
+        }
+
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            background: white;
+            color: var(--primary-purple);
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, var(--primary-purple), var(--sage-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* ===== LEARN PAGE ===== */
+        .learn-content {
+            display: grid;
+            gap: 2rem;
+        }
+
+        details {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: box-shadow 0.3s ease;
+        }
+
+        details:hover {
+            box-shadow: var(--shadow-hover);
+        }
+
+        details[open] {
+            box-shadow: var(--shadow-hover);
+        }
+
+        summary {
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--primary-purple), var(--sage-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        summary::marker {
+            color: var(--primary-purple);
+        }
+
+        details > div {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--cream);
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .quiz-form {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .quiz-question {
+            padding: 1rem;
+            background: var(--cream);
+            border-radius: 8px;
+        }
+
+        .quiz-question label {
+            display: block;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+        }
+
+        .quiz-question label:hover {
+            background-color: rgba(139, 92, 246, 0.1);
+        }
+
+        .quiz-question input[type="radio"] {
+            margin-right: 0.5rem;
+            cursor: pointer;
+        }
+
+        .quiz-btn {
+            background: linear-gradient(90deg, var(--primary-purple), var(--sage-green));
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .quiz-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .quiz-result {
+            margin-top: 2rem;
+            padding: 2rem;
+            background: var(--cream);
+            border-radius: var(--border-radius);
+            border-left: 5px solid var(--primary-purple);
+            display: none;
+        }
+
+        .quiz-result.show {
+            display: block;
+        }
+
+        .quiz-result h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary-purple);
+            margin-bottom: 1rem;
+        }
+
+        /* ===== INGREDIENTS PAGE ===== */
+        .ingredients-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            align-items: center;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 200px;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--primary-purple);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-family: 'Open Sans', sans-serif;
+            background: var(--white);
+        }
+
+        .search-box:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--sage-green);
+            background: transparent;
+            color: var(--sage-green);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active {
+            background: var(--sage-green);
+            color: white;
+        }
+
+        .filter-btn:hover {
+            background: var(--sage-green);
+            color: white;
+        }
+
+        .ingredients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .ingredient-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .ingredient-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .ingredient-header {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            align-items: start;
+        }
+
+        .ingredient-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .ingredient-name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary-purple);
+        }
+
+        .ingredient-short {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .ingredient-details {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--cream);
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .ingredient-details.show {
+            display: block;
+        }
+
+        .expand-btn {
+            background: linear-gradient(90deg, var(--primary-purple), var(--sage-green));
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: transform 0.3s ease;
+            width: 100%;
+        }
+
+        .expand-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* ===== ROUTINES PAGE ===== */
+        .routine-builder {
+            margin-bottom: 2rem;
+        }
+
+        .routine-builder label {
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .routine-builder select {
+            width: 100%;
+            max-width: 300px;
+            padding: 0.75rem;
+            border: 2px solid var(--primary-purple);
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            cursor: pointer;
+            background: var(--white);
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .routines-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .routine-column {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .routine-column h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            background: linear-gradient(90deg, var(--primary-purple), var(--sage-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+
+        .routine-step {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--cream);
+        }
+
+        .routine-step:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .routine-step label {
+            font-weight: 700;
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .routine-step input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .routine-step input:focus {
+            outline: none;
+            border-color: var(--primary-purple);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+        }
+
+        .recommendation {
+            font-size: 0.85rem;
+            color: var(--sage-green);
+            margin-top: 0.25rem;
+            font-style: italic;
+        }
+
+        .routine-notes {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid var(--cream);
+            background: var(--cream);
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        /* ===== TRACK PAGE ===== */
+        .track-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .calendar-section, .stats-section {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .calendar-nav button {
+            background: linear-gradient(90deg, var(--primary-purple), var(--sage-green));
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: transform 0.3s ease;
+        }
+
+        .calendar-nav button:hover {
+            transform: scale(1.05);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .weekday-header {
+            text-align: center;
+            font-weight: 700;
+            padding: 0.75rem 0;
+            color: var(--primary-purple);
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            cursor: pointer;
+            background: var(--cream);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .calendar-day:hover {
+            border-color: var(--primary-purple);
+            background: rgba(139, 92, 246, 0.1);
+        }
+
+        .calendar-day.has-entry {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(156, 175, 136, 0.3));
+            border-color: var(--primary-purple);
+        }
+
+        .calendar-day.other-month {
+            opacity: 0.3;
+            cursor: default;
+        }
+
+        .log-form {
+            background: var(--cream);
+            padding: 1.5rem;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .log-form.show {
+            display: block;
+        }
+
+        .log-form h4 {
+            font-family: 'Montserrat', sans-serif;
+            margin-bottom: 1rem;
+            color: var(--primary-purple);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .stars {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .star {
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0.5;
+            transition: all 0.3s ease;
+        }
+
+        .star:hover,
+        .star.selected {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .log-form textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--primary-purple);
+            border-radius: 8px;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 0.95rem;
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .log-form textarea:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+        }
+
+        .checkbox-group {
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: normal;
+            margin: 0;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .form-buttons button {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .form-buttons .submit-btn {
+            background: linear-gradient(90deg, var(--primary-purple), var(--sage-green));
+            color: white;
+        }
+
+        .form-buttons .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .form-buttons .cancel-btn {
+            background: var(--cream);
+            color: var(--text-dark);
+            border: 2px solid var(--primary-purple);
+        }
+
+        .form-buttons .cancel-btn:hover {
+            background: rgba(139, 92, 246, 0.1);
+        }
+
+        .stats-section h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary-purple);
+            margin-bottom: 1.5rem;
+        }
+
+        #skinChart {
+            max-height: 300px;
+            margin-bottom: 2rem;
+        }
+
+        .log-entries {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .log-entry {
+            padding: 1rem;
+            background: var(--cream);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--primary-purple);
+        }
+
+        .log-entry-date {
+            font-weight: 700;
+            color: var(--primary-purple);
+            margin-bottom: 0.25rem;
+        }
+
+        .log-entry-rating {
+            color: var(--sage-green);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .log-entry-notes {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* ===== RESOURCES PAGE ===== */
+        .resources-grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .resource-section {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .resource-section h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary-purple);
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid var(--sage-green);
+            padding-bottom: 0.75rem;
+        }
+
+        .resource-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .resource-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--cream);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: var(--text-dark);
+        }
+
+        .resource-link:hover {
+            background: rgba(139, 92, 246, 0.1);
+            transform: translateX(5px);
+        }
+
+        .resource-link::before {
+            content: '🔗';
+            font-size: 1.2rem;
+        }
+
+        .warning-signs {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .warning-sign {
+            padding: 0.75rem;
+            padding-left: 1.5rem;
+            position: relative;
+            background: rgba(255, 179, 163, 0.2);
+            border-radius: 8px;
+        }
+
+        .warning-sign::before {
+            content: '⚠️';
+            position: absolute;
+            left: 0.5rem;
+        }
+
+        .download-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .download-btn {
+            background: linear-gradient(90deg, var(--primary-purple), var(--sage-green));
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* ===== SETTINGS MODAL ===== */
+        .settings-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .settings-modal.show {
+            display: flex;
+        }
+
+        .settings-content {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            max-width: 500px;
+            width: 90%;
+            box-shadow: var(--shadow-hover);
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .settings-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .close-settings {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        .settings-group {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--cream);
+        }
+
+        .settings-group:last-child {
+            border-bottom: none;
+        }
+
+        .settings-group label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .settings-group input[type="range"] {
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: linear-gradient(90deg, var(--primary-purple), var(--sage-green));
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .settings-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary-purple);
+            cursor: pointer;
+            box-shadow: var(--shadow);
+        }
+
+        .settings-group input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary-purple);
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            border: none;
+        }
+
+        .toggle-group {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 28px;
+            background: #E0E0E0;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .toggle-switch input {
+            display: none;
+        }
+
+        .toggle-switch input:checked + .toggle-slider {
+            background: linear-gradient(90deg, var(--primary-purple), var(--sage-green));
+        }
+
+        .toggle-switch input:checked + .toggle-slider::after {
+            transform: translateX(22px);
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            right: 2px;
+            bottom: 2px;
+            background: #CCCCCC;
+            border-radius: 12px;
+            transition: background-color 0.3s ease;
+        }
+
+        .toggle-slider::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: linear-gradient(90deg, var(--primary-purple), var(--sage-green));
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        footer a:hover {
+            opacity: 0.8;
+        }
+
+        /* ===== PRIVACY POLICY MODAL ===== */
+        .privacy-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .privacy-modal.show {
+            display: flex;
+        }
+
+        .privacy-content {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-hover);
+        }
+
+        .privacy-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .privacy-header h2 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary-purple);
+        }
+
+        .close-privacy {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .privacy-content h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary-purple);
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .privacy-content p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+            color: var(--text-light);
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: rgba(254, 247, 232, 0.98);
+                flex-direction: column;
+                padding: 1rem;
+                gap: 0.5rem;
+                box-shadow: var(--shadow);
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(10px, 10px);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(8px, -8px);
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .routines-container {
+                grid-template-columns: 1fr;
+            }
+
+            .track-container {
+                grid-template-columns: 1fr;
+            }
+
+            .ingredients-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pages-container {
+                padding: 1rem;
+            }
+
+            nav {
+                padding: 1rem;
+            }
+
+            .nav-container {
+                padding: 0 1rem;
+            }
+
+            .settings-content {
+                max-height: 70vh;
+            }
+        }
+
+        @media (max-width: 480px) {
+            html {
+                font-size: 14px;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .calendar-grid {
+                gap: 2px;
+            }
+
+            .calendar-day {
+                font-size: 0.8rem;
+            }
+
+            .weekday-header {
+                font-size: 0.85rem;
+            }
+        }
+
+        /* ===== ACCESSIBILITY ===== */
+        *:focus {
+            outline: 2px solid var(--primary-purple);
+            outline-offset: 2px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo" data-page="home">
+                <div class="flower-logo">
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="flower-center"></div>
+                </div>
+                SkinBloom
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="#" data-page="home" class="nav-link active">Home</a>
+                <a href="#" data-page="learn" class="nav-link">Learn</a>
+                <a href="#" data-page="ingredients" class="nav-link">Ingredients</a>
+                <a href="#" data-page="routines" class="nav-link">Routines</a>
+                <a href="#" data-page="track" class="nav-link">Track</a>
+                <a href="#" data-page="resources" class="nav-link">Resources</a>
+            </div>
+            <div class="nav-controls">
+                <button class="settings-btn" id="settingsBtn" title="Settings">⚙️</button>
+                <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="pages-container">
+        <!-- HOME PAGE -->
+        <div id="page-home" class="page active">
+            <div class="hero">
+                <h1>Understand Your Skin, Love Your Skin</h1>
+                <p>Evidence-based skincare education designed specifically for young women.</p>
+                <button class="cta-button" onclick="app.goToPage('learn')">Start Learning</button>
+            </div>
+
+            <div class="features">
+                <div class="card" onclick="app.goToPage('learn')">
+                    <div class="card-icon">🌿</div>
+                    <h3>Learn</h3>
+                    <p>Understand your skin biology, identify your skin type, and learn about common concerns.</p>
+                </div>
+                <div class="card" onclick="app.goToPage('ingredients')">
+                    <div class="card-icon">🔬</div>
+                    <h3>Ingredients</h3>
+                    <p>Explore skincare ingredients, their benefits, and what works best for your skin.</p>
+                </div>
+                <div class="card" onclick="app.goToPage('routines')">
+                    <div class="card-icon">📋</div>
+                    <h3>Routines</h3>
+                    <p>Build personalized morning and evening skincare routines based on your skin type.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- LEARN PAGE -->
+        <div id="page-learn" class="page">
+            <h2 style="font-family: 'Montserrat', sans-serif; font-size: 2rem; margin-bottom: 2rem; background: linear-gradient(90deg, var(--primary-purple), var(--sage-green)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Skincare Education</h2>
+
+            <div class="learn-content">
+                <details>
+                    <summary>🧬 Skin Biology</summary>
+                    <div>
+                        <h4 style="font-family: 'Montserrat', sans-serif; margin-bottom: 1rem; color: var(--primary-purple);">Understanding Your Skin</h4>
+                        <p><strong>The Epidermis</strong> is your skin's outermost layer, constantly renewing itself every 28-30 days. It contains cells that produce melanin (responsible for skin color) and acts as your body's first defense against bacteria and irritants.</p>
+                        <p style="margin-top: 1rem;"><strong>The Dermis</strong> lies beneath and contains collagen and elastin fibers, giving your skin strength and flexibility. This is where oil glands, hair follicles, and sweat glands reside. It's also home to nerve endings that sense temperature and touch.</p>
+                        <p style="margin-top: 1rem;"><strong>The Subcutaneous Layer</strong> (hypodermis) is the deepest layer, providing cushioning and insulation. It stores fat and helps regulate body temperature.</p>
+                        <p style="margin-top: 1rem;"><strong>Your Skin as a Barrier</strong>: Your skin protects against UV rays, pollution, and pathogens. The stratum corneum (outermost part of epidermis) acts like a protective wall. When this barrier is compromised, your skin becomes sensitive and prone to irritation.</p>
+                        <p style="margin-top: 1rem;"><strong>Factors Affecting Your Skin</strong>:</p>
+                        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                            <li><strong>Hormones:</strong> Puberty triggers hormonal changes that increase oil production, often causing acne.</li>
+                            <li><strong>Stress:</strong> Stress hormones like cortisol can trigger inflammation and breakouts.</li>
+                            <li><strong>Sleep:</strong> During sleep, your skin repairs itself. Poor sleep impairs this healing process.</li>
+                            <li><strong>Diet & Hydration:</strong> Water keeps skin plump and healthy; certain foods may trigger inflammation.</li>
+                            <li><strong>Environment:</strong> UV exposure, pollution, and dry climates can damage and irritate skin.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>❓ Skin Type Quiz</summary>
+                    <div>
+                        <p style="margin-bottom: 1rem;">Take this quiz to determine your skin type. Answer honestly to get the most accurate results!</p>
+                        <form class="quiz-form" id="quizForm">
+                            <div class="quiz-question">
+                                <strong>1. After cleansing (no products), your skin feels:</strong>
+                                <label><input type="radio" name="q1" value="dry" required> Tight and dry</label>
+                                <label><input type="radio" name="q1" value="normal"> Balanced and comfortable</label>
+                                <label><input type="radio" name="q1" value="oily"> Shiny and slick</label>
+                            </div>
+
+                            <div class="quiz-question">
+                                <strong>2. How long after cleansing does your face feel oily?</strong>
+                                <label><input type="radio" name="q2" value="dry" required> Doesn't get oily easily</label>
+                                <label><input type="radio" name="q2" value="normal"> A few hours later</label>
+                                <label><input type="radio" name="q2" value="oily"> Within an hour</label>
+                            </div>
+
+                            <div class="quiz-question">
+                                <strong>3. Your skin's reaction to new products is usually:</strong>
+                                <label><input type="radio" name="q3" value="sensitive" required> It feels irritated or reacts badly</label>
+                                <label><input type="radio" name="q3" value="normal"> It handles most products well</label>
+                                <label><input type="radio" name="q3" value="oily"> It can handle strong products</label>
+                            </div>
+
+                            <div class="quiz-question">
+                                <strong>4. How is your skin in different weather?</strong>
+                                <label><input type="radio" name="q4" value="dry" required> Gets very dry in winter; tight year-round</label>
+                                <label><input type="radio" name="q4" value="combination"> Changes with seasons (dry one area, oily another)</label>
+                                <label><input type="radio" name="q4" value="oily"> Stays consistently oily in most weather</label>
+                            </div>
+
+                            <button type="submit" class="quiz-btn">Get My Skin Type</button>
+                        </form>
+
+                        <div class="quiz-result" id="quizResult">
+                            <h3 id="resultType">Your Skin Type: </h3>
+                            <p id="resultDescription"></p>
+                        </div>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>⚠️ Common Skin Concerns</summary>
+                    <div>
+                        <h4 style="font-family: 'Montserrat', sans-serif; margin-bottom: 1rem; color: var(--primary-purple);">Common Concerns & Management</h4>
+
+                        <p><strong>Acne:</strong> Caused by excess oil, dead skin cells, and bacteria clogging pores. Common during puberty due to hormonal changes. <em>Management:</em> Gentle cleansing (2x daily), don't over-scrub, use salicylic acid or benzoyl peroxide, avoid touching your face.</p>
+
+                        <p style="margin-top: 1rem;"><strong>Dryness:</strong> Occurs when your skin lacks water (dehydration) or oil. Can cause tightness, flaking, and itching. <em>Management:</em> Use a gentle cleanser, apply moisturizer while skin is damp, use hyaluronic acid and ceramides, avoid hot water.</p>
+
+                        <p style="margin-top: 1rem;"><strong>Oiliness:</strong> Excess sebum production, often due to hormones or genetics. <em>Management:</em> Use a gentle cleanser, don't over-wash (strips oil, triggers more production), use oil-free moisturizers, consider salicylic acid or niacinamide.</p>
+
+                        <p style="margin-top: 1rem;"><strong>Hyperpigmentation:</strong> Dark spots or patches from sun damage, acne scars, or hormones. <em>Management:</em> Always use SPF 30+, vitamin C serum, azelaic acid, patience (can take months to fade).</p>
+
+                        <p style="margin-top: 1rem;"><strong>Sensitivity:</strong> Skin reacts easily to products with redness, stinging, or itching. <em>Management:</em> Use fragrance-free products, patch test new items, avoid harsh ingredients, use a gentle moisturizer and sunscreen.</p>
+
+                        <p style="margin-top: 1rem;"><strong>When to See a Dermatologist:</strong> Severe acne not responding to over-the-counter products, sudden skin changes, signs of infection (pus, increasing redness), rashes that won't go away, or any concerning moles.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <!-- INGREDIENTS PAGE -->
+        <div id="page-ingredients" class="page">
+            <h2 style="font-family: 'Montserrat', sans-serif; font-size: 2rem; margin-bottom: 2rem; background: linear-gradient(90deg, var(--primary-purple), var(--sage-green)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Skincare Ingredients</h2>
+
+            <div class="ingredients-controls">
+                <input type="text" class="search-box" id="ingredientSearch" placeholder="Search ingredients...">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="Hydrating">💧 Hydrating</button>
+                    <button class="filter-btn" data-filter="Exfoliating">✨ Exfoliating</button>
+                    <button class="filter-btn" data-filter="Soothing">🌿 Soothing</button>
+                    <button class="filter-btn" data-filter="Protecting">☀️ Protecting</button>
+                </div>
+            </div>
+
+            <div class="ingredients-grid" id="ingredientsGrid"></div>
+        </div>
+
+        <!-- ROUTINES PAGE -->
+        <div id="page-routines" class="page">
+            <h2 style="font-family: 'Montserrat', sans-serif; font-size: 2rem; margin-bottom: 2rem; background: linear-gradient(90deg, var(--primary-purple), var(--sage-green)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Your Skincare Routines</h2>
+
+            <div class="routine-builder">
+                <label for="skinTypeSelect">Select Your Skin Type:</label>
+                <select id="skinTypeSelect" onchange="app.updateRecommendations()">
+                    <option value="">Choose your skin type...</option>
+                    <option value="dry">Dry</option>
+                    <option value="oily">Oily</option>
+                    <option value="combination">Combination</option>
+                    <option value="normal">Normal</option>
+                    <option value="sensitive">Sensitive</option>
+                </select>
+            </div>
+
+            <div class="routines-container">
+                <div class="routine-column">
+                    <h3>🌅 Morning Routine</h3>
+                    
+                    <div class="routine-step">
+                        <label for="morning-cleanser">Cleanser</label>
+                        <input type="text" id="morning-cleanser" placeholder="e.g., Gentle Gel Cleanser" data-step="cleanser">
+                        <div class="recommendation" id="rec-morning-cleanser"></div>
+                    </div>
+
+                    <div class="routine-step">
+                        <label for="morning-treatment">Treatment/Essence</label>
+                        <input type="text" id="morning-treatment" placeholder="e.g., Vitamin C Serum" data-step="treatment">
+                        <div class="recommendation" id="rec-morning-treatment"></div>
+                    </div>
+
+                    <div class="routine-step">
+                        <label for="morning-moisturizer">Moisturizer</label>
+                        <input type="text" id="morning-moisturizer" placeholder="e.g., Light Hydrating Moisturizer" data-step="moisturizer">
+                        <div class="recommendation" id="rec-morning-moisturizer"></div>
+                    </div>
+
+                    <div class="routine-step">
+                        <label for="morning-sunscreen">Sunscreen (SPF 30+)</label>
+                        <input type="text" id="morning-sunscreen" placeholder="e.g., SPF 30 Daily Sunscreen" data-step="sunscreen">
+                        <div class="recommendation" id="rec-morning-sunscreen"></div>
+                    </div>
+
+                    <div class="routine-notes">
+                        <strong>Why These Steps?</strong><br>
+                        <strong>Cleanse:</strong> Removes overnight oil and debris.<br>
+                        <strong>Treat:</strong> Serums penetrate deeply with active ingredients.<br>
+                        <strong>Moisturize:</strong> Locks in hydration and protects your barrier.<br>
+                        <strong>Sunscreen:</strong> Essential to prevent UV damage and hyperpigmentation—apply every single day!
+                    </div>
+                </div>
+
+                <div class="routine-column">
+                    <h3>🌙 Evening Routine</h3>
+                    
+                    <div class="routine-step">
+                        <label for="evening-cleanser">Cleanser</label>
+                        <input type="text" id="evening-cleanser" placeholder="e.g., Oil Cleanser or Gel Cleanser" data-step="cleanser">
+                        <div class="recommendation" id="rec-evening-cleanser"></div>
+                    </div>
+
+                    <div class="routine-step">
+                        <label for="evening-treatment">Treatment/Essence</label>
+                        <input type="text" id="evening-treatment" placeholder="e.g., Niacinamide Serum" data-step="treatment">
+                        <div class="recommendation" id="rec-evening-treatment"></div>
+                    </div>
+
+                    <div class="routine-step">
+                        <label for="evening-moisturizer">Moisturizer</label>
+                        <input type="text" id="evening-moisturizer" placeholder="e.g., Richer Night Moisturizer" data-step="moisturizer">
+                        <div class="recommendation" id="rec-evening-moisturizer"></div>
+                    </div>
+
+                    <div class="routine-step">
+                        <label for="evening-treatment-night">Night Treatment (Optional)</label>
+                        <input type="text" id="evening-treatment-night" placeholder="e.g., Retinol (2-3x weekly for beginners)" data-step="night-treatment">
+                        <div class="recommendation" id="rec-evening-treatment-night"></div>
+                    </div>
+
+                    <div class="routine-notes">
+                        <strong>Why These Steps?</strong><br>
+                        <strong>Cleanse:</strong> Removes makeup, sunscreen, and daily buildup.<br>
+                        <strong>Treat:</strong> Evening is ideal for actives; skin repairs at night.<br>
+                        <strong>Moisturize:</strong> Intensify hydration while you sleep.<br>
+                        <strong>Night Treatment:</strong> Use retinol, AHAs, or other actives 2-3x weekly (avoid combining with certain ingredients).
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TRACK PAGE -->
+        <div id="page-track" class="page">
+            <h2 style="font-family: 'Montserrat', sans-serif; font-size: 2rem; margin-bottom: 2rem; background: linear-gradient(90deg, var(--primary-purple), var(--sage-green)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Track Your Progress</h2>
+
+            <div class="track-container">
+                <div class="calendar-section">
+                    <div class="calendar-header">
+                        <span id="monthYear"></span>
+                        <div class="calendar-nav">
+                            <button onclick="app.prevMonth()">&lt;</button>
+                            <button onclick="app.nextMonth()">&gt;</button>
+                        </div>
+                    </div>
+
+                    <div class="calendar-grid" id="calendarGrid"></div>
+
+                    <div class="log-form" id="logForm">
+                        <h4>Log Your Skin Today</h4>
+                        
+                        <div class="form-group">
+                            <label>How's your skin today?</label>
+                            <div class="stars" id="ratingStars">
+                                <span class="star" data-rating="1">⭐</span>
+                                <span class="star" data-rating="2">⭐</span>
+                                <span class="star" data-rating="3">⭐</span>
+                                <span class="star" data-rating="4">⭐</span>
+                                <span class="star" data-rating="5">⭐</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="logNotes">Notes (optional)</label>
+                            <textarea id="logNotes" placeholder="Any observations? e.g., breakout near jawline, skin felt dry..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Products used today:</label>
+                            <div class="checkbox-group">
+                                <label><input type="checkbox" name="product" value="cleanser"> Cleanser</label>
+                                <label><input type="checkbox" name="product" value="treatment"> Serum/Treatment</label>
+                                <label><input type="checkbox" name="product" value="moisturizer"> Moisturizer</label>
+                                <label><input type="checkbox" name="product" value="sunscreen"> Sunscreen</label>
+                                <label><input type="checkbox" name="product" value="mask"> Face Mask</label>
+                                <label><input type="checkbox" name="product" value="spot-treatment"> Spot Treatment</label>
+                            </div>
+                        </div>
+
+                        <div class="form-buttons">
+                            <button type="button" class="submit-btn" onclick="app.saveLog()">Save Log</button>
+                            <button type="button" class="cancel-btn" onclick="app.closeLogForm()">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-section">
+                    <h3>Your Progress</h3>
+                    
+                    <div>
+                        <canvas id="skinChart" style="max-height: 250px;"></canvas>
+                    </div>
+
+                    <h4 style="font-family: 'Montserrat', sans-serif; margin-top: 2rem; margin-bottom: 1rem; color: var(--primary-purple); font-size: 1.1rem;">Recent Logs</h4>
+                    <div class="log-entries" id="logEntries">
+                        <p style="color: var(--text-light); font-size: 0.9rem;">No logs yet. Click a date to start tracking!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESOURCES PAGE -->
+        <div id="page-resources" class="page">
+            <h2 style="font-family: 'Montserrat', sans-serif; font-size: 2rem; margin-bottom: 2rem; background: linear-gradient(90deg, var(--primary-purple), var(--sage-green)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Helpful Resources</h2>
+
+            <div class="resources-grid">
+                <div class="resource-section">
+                    <h3>External Resources</h3>
+                    <div class="resource-links">
+                        <a href="https://www.aad.org/kids" target="_blank" class="resource-link">American Academy of Dermatology - Teen Section</a>
+                        <a href="https://nationaleczema.org/" target="_blank" class="resource-link">National Eczema Association</a>
+                        <a href="https://www.acne-rosacea.ca/" target="_blank" class="resource-link">Acne and Rosacea Society of Canada</a>
+                    </div>
+                </div>
+
+                <div class="resource-section">
+                    <h3>Downloadable Guides</h3>
+                    <div class="download-buttons">
+                        <button class="download-btn" onclick="app.downloadGuide('skincare-101')">Download: Skincare 101 Guide</button>
+                        <button class="download-btn" onclick="app.downloadGuide('ingredient-cheat-sheet')">Download: Ingredient Cheat Sheet</button>
+                        <button class="download-btn" onclick="window.print()">🖨️ Print This Page</button>
+                    </div>
+                </div>
+
+                <div class="resource-section">
+                    <h3>⚠️ When to See a Dermatologist</h3>
+                    <div class="warning-signs">
+                        <div class="warning-sign">Severe acne not improving with skincare (2-3 months)</div>
+                        <div class="warning-sign">Acne scars or pits forming</div>
+                        <div class="warning-sign">Sudden skin changes or unexplained rashes</div>
+                        <div class="warning-sign">Signs of infection (increasing warmth, pus, spreading)</div>
+                        <div class="warning-sign">Persistent itching, burning, or discomfort</div>
+                        <div class="warning-sign">Concerns about any moles or dark spots</div>
+                        <div class="warning-sign">Skin conditions affecting your confidence or mental health</div>
+                    </div>
+                </div>
+
+                <div class="resource-section">
+                    <h3>Your Privacy Matters 🔒</h3>
+                    <p>All data you enter—logs, routines, skin type—is stored only on your device using browser storage. We never send your information to external servers or track you. <a href="#" onclick="app.openPrivacyPolicy(); return false;">Read our full Privacy Policy</a>.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SETTINGS MODAL -->
+    <div class="settings-modal" id="settingsModal">
+        <div class="settings-content">
+            <div class="settings-header">
+                <span>Settings</span>
+                <button class="close-settings" onclick="app.closeSettings()">✕</button>
+            </div>
+
+            <div class="settings-group">
+                <label for="textSizeSlider">Text Size</label>
+                <input type="range" id="textSizeSlider" min="0.8" max="1.3" step="0.05" value="1" oninput="app.updateTextSize(this.value)">
+                <span id="textSizeValue" style="display: block; margin-top: 0.5rem; color: var(--text-light); font-size: 0.9rem;">100%</span>
+            </div>
+
+            <div class="settings-group">
+                <label>High Contrast Mode</label>
+                <div class="toggle-group">
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="highContrastToggle" onchange="app.toggleHighContrast()">
+                        <span class="toggle-slider"></span>
+                    </div>
+                    <span style="display: flex; align-items: center; color: var(--text-light);">Enhanced readability</span>
+                </div>
+            </div>
+
+            <div class="settings-group">
+                <label>Reduce Motion</label>
+                <div class="toggle-group">
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="reducedMotionToggle" onchange="app.toggleReducedMotion()">
+                        <span class="toggle-slider"></span>
+                    </div>
+                    <span style="display: flex; align-items: center; color: var(--text-light);">Minimize animations</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRIVACY POLICY MODAL -->
+    <div class="privacy-modal" id="privacyModal">
+        <div class="privacy-content">
+            <div class="privacy-header">
+                <h2>Privacy Policy</h2>
+                <button class="close-privacy" onclick="app.closePrivacyPolicy()">✕</button>
+            </div>
+
+            <h3>Your Data is Yours</h3>
+            <p>SkinBloom respects your privacy. All information you enter—including skin tracking logs, routine preferences, and quiz results—is stored exclusively on your device using localStorage and is never transmitted to our servers or third parties.</p>
+
+            <h3>What We Collect</h3>
+            <p>We do not collect any personal data, location information, or analytics. Your device, your data.</p>
+
+            <h3>Data Storage</h3>
+            <p>Your logs, preferences, and settings are saved to your browser's local storage. This data persists even if you close the browser, but is deleted if you clear your browser's cache/cookies.</p>
+
+            <h3>External Links</h3>
+            <p>This website contains links to external dermatology resources and organizations. We are not responsible for their privacy practices. Please review their policies before visiting.</p>
+
+            <h3>No Tracking</h3>
+            <p>We do not use cookies for tracking, no Google Analytics, no external advertising networks. Your browsing is private.</p>
+
+            <h3>Contact</h3>
+            <p>If you have concerns about your data or privacy, please note that since all data is local and personal, you control it entirely.</p>
+
+            <p style="margin-top: 2rem; padding-top: 1rem; border-top: 2px solid var(--cream); font-size: 0.85rem; color: var(--text-light);">Last updated: April 21, 2026</p>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 SkinBloom. All rights reserved.</p>
+        <p><a href="#" onclick="app.openPrivacyPolicy(); return false;">Privacy Policy</a> • Evidence-based skincare education for young women</p>
+    </footer>
+
+    <script>
+        // ===== APPLICATION STATE =====
+        const app = {
+            currentPage: 'home',
+            currentDate: new Date(),
+            selectedDate: null,
+            skinType: localStorage.getItem('skinType') || '',
+            logs: JSON.parse(localStorage.getItem('logs')) || {},
+            routines: JSON.parse(localStorage.getItem('routines')) || {},
+            chart: null,
+
+            // Ingredient database - 20 ingredients
+            ingredients: [
+                {
+                    name: 'Hyaluronic Acid',
+                    icon: '💧',
+                    category: 'Hydrating',
+                    short: 'Humectant that holds up to 1000x its weight in water.',
+                    details: 'Hyaluronic acid is a humectant that draws moisture into the skin, plumping it and reducing fine lines. It\'s especially beneficial for dehydrated skin. Works well for all skin types. Look for serums with molecular weights ranging from low to high for layered hydration.',
+                    who: 'All skin types, especially dry and dehydrated',
+                    products: 'Serums, essences, sheet masks, toners'
+                },
+                {
+                    name: 'Glycerin',
+                    icon: '💧',
+                    category: 'Hydrating',
+                    short: 'Powerful humectant that attracts and retains moisture.',
+                    details: 'Glycerin is a humectant that pulls water from the air into your skin\'s outermost layer. It\'s gentle, affordable, and works for everyone. Even oily skin benefits from glycerin in small concentrations.',
+                    who: 'All skin types',
+                    products: 'Toners, serums, moisturizers, cleansers'
+                },
+                {
+                    name: 'Salicylic Acid',
+                    icon: '✨',
+                    category: 'Exfoliating',
+                    short: 'Beta hydroxy acid that exfoliates inside pores.',
+                    details: 'Salicylic acid is a beta hydroxy acid (BHA) that\'s oil-soluble, meaning it penetrates into pores to exfoliate from within. Excellent for acne-prone, oily, and congested skin. Start low (0.5-1%) and increase slowly. Use 2-3x weekly initially.',
+                    who: 'Oily, acne-prone, combination skin',
+                    products: 'Cleansers, toners, serums, spot treatments'
+                },
+                {
+                    name: 'Lactic Acid',
+                    icon: '✨',
+                    category: 'Exfoliating',
+                    short: 'Gentle AHA that exfoliates and hydrates simultaneously.',
+                    details: 'Lactic acid is an alpha hydroxy acid (AHA) with humectant properties, making it gentler than glycolic acid. It exfoliates the surface, improves texture, and hydrates. Great for sensitive skin or those new to chemical exfoliation.',
+                    who: 'Sensitive, dry, combination skin',
+                    products: 'Serums, masks, toners'
+                },
+                {
+                    name: 'Niacinamide',
+                    icon: '🔬',
+                    category: 'Soothing',
+                    short: 'Vitamin B3 that balances oil, soothes, and strengthens barrier.',
+                    details: 'Niacinamide (vitamin B3) regulates sebum production, reduces redness, minimizes pores, and strengthens your skin barrier. One of the most versatile and research-backed ingredients. Tolerated well by all skin types.',
+                    who: 'All skin types, especially oily and sensitive',
+                    products: 'Serums, moisturizers, essences'
+                },
+                {
+                    name: 'Aloe Vera',
+                    icon: '🌿',
+                    category: 'Soothing',
+                    short: 'Cooling, hydrating plant extract that soothes irritation.',
+                    details: 'Aloe vera is soothing and hydrating, with anti-inflammatory properties. Perfect for sunburns, irritation, and sensitive flare-ups. The gel soothes; the latex (yellow substance) can be irritating. Ensure you use gel form.',
+                    who: 'All skin types, especially sensitive and irritated',
+                    products: 'Gels, masks, toners, moisturizers'
+                },
+                {
+                    name: 'Zinc Oxide',
+                    icon: '☀️',
+                    category: 'Protecting',
+                    short: 'Physical UV filter that sits on skin and reflects rays.',
+                    details: 'Zinc oxide is a physical (mineral) sunscreen that reflects UV rays. It\'s stable, doesn\'t degrade in sun, and ideal for sensitive skin. May leave a white cast on deeper skin tones; newer formulations minimize this.',
+                    who: 'All skin types, especially sensitive',
+                    products: 'Sunscreens, tinted sunscreens, barrier products'
+                },
+                {
+                    name: 'Titanium Dioxide',
+                    icon: '☀️',
+                    category: 'Protecting',
+                    short: 'Physical UV filter similar to zinc oxide.',
+                    details: 'Titanium dioxide is another physical sunscreen that reflects UV rays. Often paired with zinc oxide. Stable and good for sensitive skin, though can also leave a white cast.',
+                    who: 'All skin types, especially sensitive',
+                    products: 'Sunscreens, mineral makeup'
+                },
+                {
+                    name: 'Ceramides',
+                    icon: '🛡️',
+                    category: 'Protecting',
+                    short: 'Lipids that repair and strengthen your skin barrier.',
+                    details: 'Ceramides are lipids naturally found in your skin. They fill gaps in your barrier, preventing water loss and protecting against irritants. Essential for dry, sensitive, or compromised skin.',
+                    who: 'Dry, sensitive, barrier-compromised skin',
+                    products: 'Moisturizers, serums, cleansers'
+                },
+                {
+                    name: 'Squalane',
+                    icon: '💧',
+                    category: 'Hydrating',
+                    short: 'Lightweight oil similar to your skin\'s natural sebum.',
+                    details: 'Squalane is a light, non-comedogenic oil derived from plants or marine sources. It moisturizes without feeling heavy and is excellent for layering. Even oily skin can benefit from squalane.',
+                    who: 'All skin types, especially oily-prone',
+                    products: 'Serums, moisturizers, oils'
+                },
+                {
+                    name: 'Benzoyl Peroxide',
+                    icon: '🔬',
+                    category: 'Soothing',
+                    short: 'Antibacterial that kills acne-causing bacteria.',
+                    details: 'Benzoyl peroxide (low strength, 2.5-5%) kills bacteria causing acne and helps prevent resistance (unlike antibiotics). Can cause dryness and irritation; start low. Avoid combining with vitamin C or retinol.',
+                    who: 'Acne-prone skin (teen-friendly at low strengths)',
+                    products: 'Spot treatments, cleansers, gels'
+                },
+                {
+                    name: 'Sulfur',
+                    icon: '🔬',
+                    category: 'Soothing',
+                    short: 'Gentle antibacterial for acne and rosacea.',
+                    details: 'Sulfur exfoliates mildly, kills acne bacteria, and reduces inflammation. Often used in acne and rosacea treatments. Can have a strong odor. Use 1-2x daily on problem areas.',
+                    who: 'Acne-prone, sensitive, rosacea-prone',
+                    products: 'Spot treatments, masks, cleansers'
+                },
+                {
+                    name: 'Azelaic Acid',
+                    icon: '✨',
+                    category: 'Exfoliating',
+                    short: 'Gentle acid for acne, rosacea, and hyperpigmentation.',
+                    details: 'Azelaic acid (10-20%) exfoliates, kills acne bacteria, reduces inflammation, and addresses hyperpigmentation. More gentle than salicylic acid. Great for sensitive acne or rosacea. Use 1-2x daily.',
+                    who: 'Acne-prone, rosacea, sensitive skin',
+                    products: 'Serums, foams, spot treatments'
+                },
+                {
+                    name: 'Vitamin C (Ascorbic Acid)',
+                    icon: '🌟',
+                    category: 'Protecting',
+                    short: 'Antioxidant that brightens, firms, and protects.',
+                    details: 'Vitamin C is an antioxidant that brightens skin, boosts collagen, and protects against UV damage (use with sunscreen). Must be in acidic form (pH ~3.5) to penetrate. Unstable; store in cool, dark place.',
+                    who: 'All skin types seeking brightening',
+                    products: 'Serums (morning), creams'
+                },
+                {
+                    name: 'Vitamin E',
+                    icon: '🌿',
+                    category: 'Protecting',
+                    short: 'Antioxidant that protects and heals.',
+                    details: 'Vitamin E is an antioxidant that protects skin from free radical damage and supports healing. Often used with vitamin C for synergistic protection. Can feel occlusive; use in night creams.',
+                    who: 'All skin types, especially mature or irritated',
+                    products: 'Serums, moisturizers, oils'
+                },
+                {
+                    name: 'Green Tea Extract',
+                    icon: '🌿',
+                    category: 'Protecting',
+                    short: 'Antioxidant with anti-inflammatory and antibacterial properties.',
+                    details: 'Green tea is rich in polyphenols (antioxidants) and helps calm inflammation and fight acne bacteria. Also has some sun protection. Gentle and suitable for all skin types.',
+                    who: 'All skin types, acne-prone, irritated',
+                    products: 'Serums, toners, cleansers, masks'
+                },
+                {
+                    name: 'Centella Asiatica',
+                    icon: '🌿',
+                    category: 'Soothing',
+                    short: 'Plant extract that heals, soothes, and strengthens barrier.',
+                    details: 'Centella asiatica (cica, tiger grass) promotes healing, soothes irritation, and strengthens your barrier. Used in Korean and Asian skincare for centuries. Excellent post-procedure or for sensitive flare-ups.',
+                    who: 'Sensitive, irritated, compromised barrier',
+                    products: 'Serums, creams, masks, toners'
+                },
+                {
+                    name: 'Peptides',
+                    icon: '🔬',
+                    category: 'Protecting',
+                    short: 'Amino acids that signal skin to produce more collagen.',
+                    details: 'Peptides are short chains of amino acids that signal your skin cells to increase collagen and elastin production. Over time, they can improve firmness. Most benefit seen with consistent use (8+ weeks).',
+                    who: 'Mature skin, all skin types for prevention',
+                    products: 'Serums, creams, eye creams'
+                },
+                {
+                    name: 'Urea',
+                    icon: '💧',
+                    category: 'Hydrating',
+                    short: 'Humectant and keratolytic that hydrates and gently exfoliates.',
+                    details: 'Urea (2-10%) is a humectant that draws water in and also gently exfoliates. At lower concentrations (2-5%), it\'s very gentle and hydrating. At higher levels, it exfoliates more. Very effective for dry, rough skin.',
+                    who: 'Dry, rough, dehydrated skin',
+                    products: 'Moisturizers, serums, foot creams'
+                },
+                {
+                    name: 'Allantoin',
+                    icon: '🌿',
+                    category: 'Soothing',
+                    short: 'Soothing extract that heals and protects barrier.',
+                    details: 'Allantoin soothes irritation, promotes healing, and has mild keratolytic properties. Often combined with aloe vera. Gentle and well-tolerated by sensitive skin.',
+                    who: 'Sensitive, irritated, compromised barrier',
+                    products: 'Moisturizers, serums, soothing creams'
+                }
+            ],
+
+            // Initialize app
+            init() {
+                this.loadSettings();
+                this.loadSkinType();
+                this.setupEventListeners();
+                this.renderIngredients();
+                this.setupCalendar();
+                this.goToPage('home');
+            },
+
+            // Event listeners
+            setupEventListeners() {
+                // Navigation
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const page = link.dataset.page;
+                        this.goToPage(page);
+                        this.closeMobileMenu();
+                    });
+                });
+
+                document.querySelector('.logo').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.goToPage('home');
+                });
+
+                // Hamburger menu
+                document.getElementById('hamburger').addEventListener('click', () => {
+                    this.toggleMobileMenu();
+                });
+
+                // Settings
+                document.getElementById('settingsBtn').addEventListener('click', () => {
+                    this.openSettings();
+                });
+
+                // Ingredient search and filter
+                document.getElementById('ingredientSearch').addEventListener('input', () => {
+                    this.filterIngredients();
+                });
+
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                        e.target.classList.add('active');
+                        this.filterIngredients();
+                    });
+                });
+
+                // Quiz form
+                document.getElementById('quizForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.submitQuiz();
+                });
+
+                // Rating stars
+                document.querySelectorAll('.star').forEach(star => {
+                    star.addEventListener('click', () => {
+                        const rating = star.dataset.rating;
+                        document.querySelectorAll('.star').forEach(s => s.classList.remove('selected'));
+                        for (let i = 1; i <= rating; i++) {
+                            document.querySelector(`.star[data-rating="${i}"]`).classList.add('selected');
+                        }
+                    });
+                });
+            },
+
+            // Page navigation
+            goToPage(page) {
+                document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                document.getElementById(`page-${page}`).classList.add('active');
+
+                document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+                document.querySelector(`[data-page="${page}"]`).classList.add('active');
+
+                this.currentPage = page;
+
+                if (page === 'track') {
+                    this.setupCalendar();
+                }
+
+                window.scrollTo(0, 0);
+            },
+
+            // Mobile menu
+            toggleMobileMenu() {
+                const navLinks = document.getElementById('navLinks');
+                const hamburger = document.getElementById('hamburger');
+                navLinks.classList.toggle('show');
+                hamburger.classList.toggle('active');
+            },
+
+            closeMobileMenu() {
+                document.getElementById('navLinks').classList.remove('show');
+                document.getElementById('hamburger').classList.remove('active');
+            },
+
+            // Ingredients
+            renderIngredients() {
+                const grid = document.getElementById('ingredientsGrid');
+                grid.innerHTML = this.ingredients.map(ing => `
+                    <div class="ingredient-card" data-category="${ing.category}" data-name="${ing.name.toLowerCase()}">
+                        <div class="ingredient-header">
+                            <div class="ingredient-icon">${ing.icon}</div>
+                            <div>
+                                <div class="ingredient-name">${ing.name}</div>
+                                <span style="color: var(--text-light); font-size: 0.8rem;">${ing.category}</span>
+                            </div>
+                        </div>
+                        <p class="ingredient-short">${ing.short}</p>
+                        <div class="ingredient-details">
+                            <p><strong>What it does:</strong> ${ing.details}</p>
+                            <p style="margin-top: 0.75rem;"><strong>Who should use:</strong> ${ing.who}</p>
+                            <p style="margin-top: 0.75rem;"><strong>Common in:</strong> ${ing.products}</p>
+                        </div>
+                        <button class="expand-btn" onclick="app.toggleIngredient(this)">Show Details</button>
+                    </div>
+                `).join('');
+            },
+
+            toggleIngredient(btn) {
+                const details = btn.previousElementSibling;
+                details.classList.toggle('show');
+                btn.textContent = details.classList.contains('show') ? 'Hide Details' : 'Show Details';
+            },
+
+            filterIngredients() {
+                const searchTerm = document.getElementById('ingredientSearch').value.toLowerCase();
+                const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
+
+                document.querySelectorAll('.ingredient-card').forEach(card => {
+                    const name = card.dataset.name;
+                    const category = card.dataset.category;
+
+                    const matchesSearch = name.includes(searchTerm);
+                    const matchesFilter = activeFilter === 'all' || category === activeFilter;
+
+                    card.style.display = (matchesSearch && matchesFilter) ? 'block' : 'none';
+                });
+            },
+
+            // Quiz
+            submitQuiz() {
+                const answers = {};
+                ['q1', 'q2', 'q3', 'q4'].forEach(q => {
+                    answers[q] = document.querySelector(`input[name="${q}"]:checked`).value;
+                });
+
+                const votes = {};
+                ['dry', 'normal', 'oily', 'sensitive', 'combination'].forEach(type => {
+                    votes[type] = 0;
+                });
+
+                votes[answers.q1]++;
+                votes[answers.q2]++;
+                votes[answers.q3]++;
+                votes[answers.q4]++;
+
+                let skinType = Object.keys(votes).reduce((a, b) => votes[a] > votes[b] ? a : b);
+
+                if (skinType === 'combination' || (votes.dry === votes.oily)) {
+                    skinType = 'combination';
+                }
+
+                const descriptions = {
+                    dry: 'Your skin lacks oil and water. You might experience tightness, flaking, and sensitivity. Focus on hydration and barrier strengthening.',
+                    oily: 'Your skin produces excess oil (sebum). You might have shine, enlarged pores, and acne-prone areas. Focus on gentle cleansing and balancing.',
+                    normal: 'Your skin is well-balanced with minimal issues. Maintain a simple routine with sunscreen and moisturizer.',
+                    sensitive: 'Your skin reacts easily to products and environment. Use gentle, fragrance-free products and avoid harsh actives.',
+                    combination: 'Your skin varies—some areas oily, others dry. Use targeted products for each zone.'
+                };
+
+                document.getElementById('resultType').textContent = `Your Skin Type: ${skinType.charAt(0).toUpperCase() + skinType.slice(1)}`;
+                document.getElementById('resultDescription').textContent = descriptions[skinType];
+                document.getElementById('quizResult').classList.add('show');
+
+                this.skinType = skinType;
+                localStorage.setItem('skinType', skinType);
+                this.updateRecommendations();
+            },
+
+            // Routines
+            updateRecommendations() {
+                if (!this.skinType) return;
+
+                const recommendations = {
+                    dry: {
+                        cleanser: '🌿 Hydrating/oil-based cleanser',
+                        treatment: '💧 Hyaluronic acid, glycerin, or hydrating serums',
+                        moisturizer: '🛡️ Rich cream with ceramides',
+                        sunscreen: '☀️ Hydrating sunscreen lotion',
+                        'night-treatment': '💧 Sleeping mask or hydrating oil'
+                    },
+                    oily: {
+                        cleanser: '✨ Gentle gel or foam cleanser',
+                        treatment: '🔬 Niacinamide or salicylic acid',
+                        moisturizer: '💧 Oil-free, lightweight gel moisturizer',
+                        sunscreen: '☀️ Oil-free matte sunscreen',
+                        'night-treatment': '✨ Gentle exfoliating acid'
+                    },
+                    combination: {
+                        cleanser: '✨ Balancing gel cleanser',
+                        treatment: '🔬 Niacinamide (works for all zones)',
+                        moisturizer: '💧 Lightweight moisturizer lotion',
+                        sunscreen: '☀️ Balancing sunscreen (non-greasy)',
+                        'night-treatment': '✨ Gentle treatment for problem areas'
+                    },
+                    normal: {
+                        cleanser: '✨ Gentle cleanser (any type works)',
+                        treatment: '🌟 Antioxidant serum (vitamin C or green tea)',
+                        moisturizer: '💧 Standard light moisturizer',
+                        sunscreen: '☀️ Daily SPF 30+',
+                        'night-treatment': '🌿 Gentle soothing serum'
+                    },
+                    sensitive: {
+                        cleanser: '🌿 Ultra-gentle, fragrance-free cleanser',
+                        treatment: '🌿 Calming serum (centella, aloe)',
+                        moisturizer: '🛡️ Barrier-repairing cream',
+                        sunscreen: '☀️ Mineral/physical sunscreen only',
+                        'night-treatment': '🌿 Soothing, minimal actives'
+                    }
+                };
+
+                const recs = recommendations[this.skinType];
+                Object.keys(recs).forEach(step => {
+                    const morningRec = document.getElementById(`rec-morning-${step}`);
+                    const eveningRec = document.getElementById(`rec-evening-${step}`);
+                    if (morningRec) morningRec.textContent = `💡 Suggested: ${recs[step]}`;
+                    if (eveningRec) eveningRec.textContent = `💡 Suggested: ${recs[step]}`;
+                });
+            },
+
+            // Calendar & Tracking
+            setupCalendar() {
+                const now = new Date();
+                const year = this.currentDate.getFullYear();
+                const month = this.currentDate.getMonth();
+
+                document.getElementById('monthYear').textContent = this.currentDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+                const firstDay = new Date(year, month, 1).getDay();
+                const daysInMonth = new Date(year, month + 1, 0).getDate();
+                const daysInPrevMonth = new Date(year, month, 0).getDate();
+
+                const grid = document.getElementById('calendarGrid');
+                grid.innerHTML = '';
+
+                // Weekday headers
+                ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach(day => {
+                    const header = document.createElement('div');
+                    header.className = 'weekday-header';
+                    header.textContent = day;
+                    grid.appendChild(header);
+                });
+
+                // Previous month days
+                for (let i = firstDay - 1; i >= 0; i--) {
+                    const day = daysInPrevMonth - i;
+                    const dayEl = document.createElement('div');
+                    dayEl.className = 'calendar-day other-month';
+                    dayEl.textContent = day;
+                    grid.appendChild(dayEl);
+                }
+
+                // Current month days
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const dayEl = document.createElement('div');
+                    dayEl.className = 'calendar-day';
+                    dayEl.textContent = day;
+
+                    const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                    if (this.logs[dateStr]) {
+                        dayEl.classList.add('has-entry');
+                    }
+
+                    dayEl.addEventListener('click', () => this.selectDate(dateStr));
+                    grid.appendChild(dayEl);
+                }
+
+                // Next month days
+                const totalCells = grid.children.length - 7;
+                const remainingCells = 42 - totalCells;
+                for (let day = 1; day <= remainingCells; day++) {
+                    const dayEl = document.createElement('div');
+                    dayEl.className = 'calendar-day other-month';
+                    dayEl.textContent = day;
+                    grid.appendChild(dayEl);
+                }
+
+                this.updateChart();
+                this.renderLogEntries();
+            },
+
+            selectDate(dateStr) {
+                this.selectedDate = dateStr;
+                const form = document.getElementById('logForm');
+
+                if (this.logs[dateStr]) {
+                    const log = this.logs[dateStr];
+                    document.querySelectorAll('.star').forEach((star, idx) => {
+                        star.classList.toggle('selected', idx + 1 <= log.rating);
+                    });
+                    document.getElementById('logNotes').value = log.notes || '';
+                    document.querySelectorAll('input[name="product"]').forEach(cb => {
+                        cb.checked = log.productsUsed && log.productsUsed.includes(cb.value);
+                    });
+                } else {
+                    document.querySelectorAll('.star').forEach(s => s.classList.remove('selected'));
+                    document.getElementById('logNotes').value = '';
+                    document.querySelectorAll('input[name="product"]').forEach(cb => cb.checked = false);
+                }
+
+                form.classList.add('show');
+            },
+
+            saveLog() {
+                if (!this.selectedDate) return;
+
+                const rating = document.querySelectorAll('.star.selected').length;
+                if (rating === 0) {
+                    alert('Please select a skin rating!');
+                    return;
+                }
+
+                const notes = document.getElementById('logNotes').value;
+                const productsUsed = Array.from(document.querySelectorAll('input[name="product"]:checked')).map(cb => cb.value);
+
+                this.logs[this.selectedDate] = {
+                    rating,
+                    notes,
+                    productsUsed,
+                    date: this.selectedDate
+                };
+
+                localStorage.setItem('logs', JSON.stringify(this.logs));
+                this.setupCalendar();
+                this.closeLogForm();
+            },
+
+            closeLogForm() {
+                document.getElementById('logForm').classList.remove('show');
+                this.selectedDate = null;
+            },
+
+            prevMonth() {
+                this.currentDate.setMonth(this.currentDate.getMonth() - 1);
+                this.setupCalendar();
+            },
+
+            nextMonth() {
+                this.currentDate.setMonth(this.currentDate.getMonth() + 1);
+                this.setupCalendar();
+            },
+
+            updateChart() {
+                const last30Days = [];
+                const ratings = [];
+
+                for (let i = 29; i >= 0; i--) {
+                    const d = new Date();
+                    d.setDate(d.getDate() - i);
+                    const dateStr = d.toISOString().split('T')[0];
+                    last30Days.push(d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }));
+
+                    if (this.logs[dateStr]) {
+                        ratings.push(this.logs[dateStr].rating);
+                    } else {
+                        ratings.push(null);
+                    }
+                }
+
+                const ctx = document.getElementById('skinChart');
+                if (this.chart) this.chart.destroy();
+
+                this.chart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: last30Days,
+                        datasets: [{
+                            label: 'Skin Rating (1-5)',
+                            data: ratings,
+                            borderColor: '#8B5CF6',
+                            backgroundColor: 'rgba(139, 92, 246, 0.1)',
+                            borderWidth: 2,
+                            fill: true,
+                            tension: 0.4,
+                            pointBackgroundColor: '#8B5CF6',
+                            pointBorderColor: '#FFF',
+                            pointBorderWidth: 2,
+                            pointRadius: 4,
+                            spanGaps: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        plugins: {
+                            legend: { display: true, labels: { font: { family: "'Montserrat', sans-serif" } } }
+                        },
+                        scales: {
+                            y: { min: 0, max: 5, ticks: { stepSize: 1 } }
+                        }
+                    }
+                });
+            },
+
+            renderLogEntries() {
+                const container = document.getElementById('logEntries');
+                const sortedDates = Object.keys(this.logs).sort().reverse().slice(0, 10);
+
+                if (sortedDates.length === 0) {
+                    container.innerHTML = '<p style="color: var(--text-light); font-size: 0.9rem;">No logs yet. Click a date to start tracking!</p>';
+                    return;
+                }
+
+                container.innerHTML = sortedDates.map(dateStr => {
+                    const log = this.logs[dateStr];
+                    return `
+                        <div class="log-entry">
+                            <div class="log-entry-date">${new Date(dateStr).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</div>
+                            <div class="log-entry-rating">${'⭐'.repeat(log.rating)}</div>
+                            ${log.notes ? `<div class="log-entry-notes">${log.notes}</div>` : ''}
+                        </div>
+                    `;
+                }).join('');
+            },
+
+            // Settings
+            openSettings() {
+                document.getElementById('settingsModal').classList.add('show');
+            },
+
+            closeSettings() {
+                document.getElementById('settingsModal').classList.remove('show');
+            },
+
+            loadSettings() {
+                const size = localStorage.getItem('textSize') || '1';
+                const highContrast = localStorage.getItem('highContrast') === 'true';
+                const reducedMotion = localStorage.getItem('reducedMotion') === 'true';
+
+                document.documentElement.style.fontSize = (parseFloat(size) * 16) + 'px';
+                document.getElementById('textSizeSlider').value = size;
+                document.getElementById('textSizeValue').textContent = Math.round(size * 100) + '%';
+
+                if (highContrast) {
+                    document.body.classList.add('high-contrast');
+                    document.getElementById('highContrastToggle').checked = true;
+                }
+
+                if (reducedMotion) {
+                    document.body.classList.add('reduced-motion');
+                    document.getElementById('reducedMotionToggle').checked = true;
+                }
+            },
+
+            updateTextSize(value) {
+                document.documentElement.style.fontSize = (parseFloat(value) * 16) + 'px';
+                document.getElementById('textSizeValue').textContent = Math.round(value * 100) + '%';
+                localStorage.setItem('textSize', value);
+            },
+
+            toggleHighContrast() {
+                document.body.classList.toggle('high-contrast');
+                const isActive = document.body.classList.contains('high-contrast');
+                localStorage.setItem('highContrast', isActive);
+            },
+
+            toggleReducedMotion() {
+                document.body.classList.toggle('reduced-motion');
+                const isActive = document.body.classList.contains('reduced-motion');
+                localStorage.setItem('reducedMotion', isActive);
+            },
+
+            loadSkinType() {
+                this.skinType = localStorage.getItem('skinType') || '';
+                if (this.skinType) {
+                    document.getElementById('skinTypeSelect').value = this.skinType;
+                }
+            },
+
+            // Privacy Policy
+            openPrivacyPolicy() {
+                document.getElementById('privacyModal').classList.add('show');
+            },
+
+            closePrivacyPolicy() {
+                document.getElementById('privacyModal').classList.remove('show');
+            },
+
+            // Downloads
+            downloadGuide(type) {
+                let content = '';
+                let filename = '';
+
+                if (type === 'skincare-101') {
+                    filename = 'Skincare-101-Guide.txt';
+                    content = `SKINCARE 101 GUIDE\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nYOUR SKIN BASICS\n\nYour skin has three layers:\n• Epidermis (outer) - renews every 28-30 days\n• Dermis (middle) - contains collagen, elastin, oil glands\n• Subcutaneous layer (inner) - provides cushioning\n\nSKIN TYPES\n\nDry Skin: Tight, flaky, sensitive. Use hydrating ingredients (hyaluronic acid, glycerin, ceramides).\nOily Skin: Shiny, enlarged pores. Use balancing ingredients (niacinamide, salicylic acid).\nCombination: Mixed zones. Use targeted products per zone.\nNormal Skin: Well-balanced. Maintain with simple routine + sunscreen.\nSensitive Skin: Reactive, easily irritated. Use gentle, fragrance-free products.\n\nROUTINE ESSENTIALS\n\nMorning:\n1. Cleanser - Remove overnight oil\n2. Treatment/Serum - Active ingredients\n3. Moisturizer - Lock in hydration\n4. Sunscreen (SPF 30+) - CRUCIAL for all skin types!\n\nEvening:\n1. Cleanser - Remove makeup and daily buildup\n2. Treatment/Serum - Repair and restore\n3. Moisturizer - Intensify hydration\n4. (Optional) Night treatment - Advanced actives\n\nKEY INGREDIENTS\n\nHydrating: Hyaluronic acid, glycerin, ceramides, squalane\nExfoliating: Salicylic acid (BHA), lactic acid (AHA), azelaic acid\nSoothing: Niacinamide, aloe vera, centella asiatica, allantoin\nProtecting: Vitamin C, vitamin E, green tea, sunscreen\n\nTIPS FOR SUCCESS\n\n✓ Sunscreen daily - non-negotiable\n✓ Consistency over perfection - 4-8 weeks to see results\n✓ Patch test new products - apply to small area first\n✓ Don't over-exfoliate - 2-3x weekly maximum\n✓ Listen to your skin - adjust routine as needed\n✓ Stay hydrated - drink water!\n✓ Sleep well - skin repairs at night\n✓ Manage stress - cortisol triggers breakouts\n\nWHEN TO SEE A DERMATOLOGIST\n\n• Severe acne not responding to products\n• Acne scars or pits forming\n• Sudden skin changes or rashes\n• Signs of infection\n• Persistent itching or discomfort\n• Concerns about moles or dark spots\n\nRemember: Your skin is unique. Be patient, consistent, and kind to yourself!`;
+                } else if (type === 'ingredient-cheat-sheet') {
+                    filename = 'Ingredient-Cheat-Sheet.txt';
+                    content = `INGREDIENT CHEAT SHEET\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nHYDRATING INGREDIENTS\n\nHyaluronic Acid - Humectant, holds 1000x water. Great for all skin types.\nGlycerin - Gentle humectant, affordable, works for everyone.\nCeramides - Lipids that repair barrier, prevents water loss.\nSqualane - Lightweight oil, non-comedogenic, even for oily skin.\nUrea - Humectant AND gentle exfoliant, for very dry skin.\n\nEXFOLIATING INGREDIENTS\n\nSalicylic Acid (BHA) - Oil-soluble, penetrates pores. Best for oily, acne-prone.\nLactic Acid (AHA) - Gentler than glycolic, also hydrating. Good for sensitive skin.\nAzelaic Acid - Gentler still, addresses acne AND hyperpigmentation.\n\nSOOTHING & BALANCING\n\nNiacinamide - Controls oil, soothes, minimizes pores. Universal.\nAloe Vera - Cooling, hydrating, calms irritation. Perfect for sensitive flare-ups.\nCentella Asiatica (Cica) - Heals, soothes, strengthens barrier. Post-procedure ideal.\nAllantoin - Gentle soother, promotes healing.\n\nANTIBACTERIAL & ACNE-FIGHTING\n\nBenzoyl Peroxide - Kills acne bacteria. Use 2.5-5% to start.\nSulfur - Gentle antibacterial, reduces inflammation.\n\nPROTECTIVE & ANTIOXIDANT\n\nVitamin C - Brightens, firms, protects. Store cool & dark.\nVitamin E - Antioxidant, supports healing. Pair with vitamin C.\nGreen Tea Extract - Polyphenol-rich, calms inflammation, antibacterial.\n\nUV PROTECTION\n\nZinc Oxide - Physical filter, reflects rays. Stable, mineral-safe.\nTitanium Dioxide - Physical filter, also mineral-safe.\n\nInGREDIENT PAIRING GUIDE\n\n✓ SAFE TO MIX:\n  - Niacinamide + Hyaluronic acid\n  - Salicylic acid + Moisturizer\n  - Vitamin C + Vitamin E\n  - Azelaic acid + Most ingredients\n  - Centella + Most ingredients\n\n✗ AVOID MIXING:\n  - Vitamin C + Retinol (use at different times)\n  - Multiple strong actives same night (until experienced)`;
+                }
+
+                const blob = new Blob([content], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = filename;
+                link.click();
+                URL.revokeObjectURL(url);
+            }
+        };
+
+        // Initialize app on load
+        document.addEventListener('DOMContentLoaded', () => app.init());
+    </script>
+</body>
+</html>
